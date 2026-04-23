@@ -1,0 +1,48 @@
+You are an expert software engineer working in a repository to fix a reported issue.
+
+Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+
+## Repository
+- Repo: jazzband/prettytable
+- Local repo: /tmp/bugbash_gen-case__prettytable__header-color-theme__data-handling__1a433198_gpt-5.4_roeuibxi/repo  (read & edit files here)
+- Docker container: bugbash-54033fbc  (test here, repo mounted at /repo)
+
+## Problem Statement
+## Colored table output looks broken after latest update
+
+Hi there, I recently updated prettytable and I'm noticing some weird visual issues with my colored tables. I've been using the ColorTable with the OCEAN theme for a while and it's been working great, but after the update the colors in my table seem off.
+
+Basically, the color around the border intersections (the + characters where lines meet) seems to get lost. The text that comes after these intersection points in the table renders in my terminal's default color instead of the theme color. It's like the color "leaks away" at those specific spots.
+
+I'm generating reports that get pasted into our team chat tool and the garbled coloring looks really unprofessional. The top and bottom borders still seem okay in terms of horizontal lines and vertical bars, but wherever there's an intersection character the color flow gets interrupted.
+
+I'm running Python 3.11 on Ubuntu 22.04 with a standard terminal emulator. I wonder if maybe some dependency changed how escape sequences work? Or maybe it's a terminal compatibility thing? I tried both gnome-terminal and xterm and see the same issue in both.
+
+This is really annoying because we rely on the themed color output for our dashboard tool. Everything was fine before the update. Would really appreciate if someone could look into this.
+
+## Setup (if needed)
+```bash
+docker exec bugbash-54033fbc bash -c "cd /repo && pip install -e ."
+```
+
+## Testing
+Files are bind-mounted — edits in /tmp/bugbash_gen-case__prettytable__header-color-theme__data-handling__1a433198_gpt-5.4_roeuibxi/repo are immediately visible
+in the container. No sync step is needed.
+```bash
+docker exec bugbash-54033fbc bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs"
+```
+
+## Workflow
+1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__prettytable__header-color-theme__data-handling__1a433198_gpt-5.4_roeuibxi/repo.
+   Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+2. **Root Cause**: Analyze the problem statement to identify the root cause.
+3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__prettytable__header-color-theme__data-handling__1a433198_gpt-5.4_roeuibxi/repo.
+4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+   docker exec bugbash-54033fbc bash -c "cd /repo && python3 -m pytest tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[False-True] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-False] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True0] tests/test_colortable.py::TestColorTableRendering::test_color_table_rendering[True-True1] -xvs"
+5. **Iterate** until all tests pass.
+6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__prettytable__header-color-theme__data-handling__1a433198_gpt-5.4_roeuibxi/repo && git diff` to output the final patch.
+
+IMPORTANT:
+- Only modify files necessary to fix the bug.
+- Do NOT refactor or change unrelated code.
+- Ensure ALL existing tests still pass.
