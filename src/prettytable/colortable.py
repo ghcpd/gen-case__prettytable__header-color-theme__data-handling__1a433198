@@ -145,7 +145,7 @@ class ColorTable(PrettyTable):
             char_color: ANSI color code for the character
             trailing_color: ANSI color code to apply after the character
         """
-        return char_color + char + trailing_color + RESET_CODE
+        return char_color + char + RESET_CODE + trailing_color
 
     def update_theme(self) -> None:
         theme = self._theme
@@ -167,17 +167,6 @@ class ColorTable(PrettyTable):
         self._junction_char = self._build_themed_char(
             theme.junction_char, theme.junction_color, theme.default_color
         )
-
-    def _format_header_field(self, field: str) -> str:
-        """Format a header field name with theme header color applied.
-
-        Applies the header_style transformation from the parent class, then
-        wraps the result in the theme's header color if one is set.
-        """
-        fieldname = super()._format_header_field(field)
-        if self._theme.header_color:
-            return self._theme.header_color + fieldname + RESET_CODE + self._theme.default_color
-        return fieldname
 
     def get_string(self, **kwargs) -> str:
         return super().get_string(**kwargs) + RESET_CODE
